@@ -18,6 +18,7 @@ function icon(name) {
 document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icon(el.dataset.icon));
 
 const games = [
+  ...guestGames,
   {id:"snake", name:"Jungle Snake", type:"Arcade", tile:0, help:"Swipe or use the arrow keys to eat apples. Avoid the edges and your tail."},
   {id:"space", name:"Star Strike", type:"Action", tile:1, help:"Drag or steer with arrows to dodge meteors. Your ship fires automatically.", tagline:"Blast your way through an asteroid field."},
   {id:"cubes", name:"Cube Crush", type:"Puzzle", tile:2, help:"Tap groups of matching cubes. Bigger groups earn more points in 25 moves."},
@@ -29,7 +30,7 @@ const games = [
   {id:"bee", name:"Honey Rush", type:"Action", tile:8, help:"Drag or use arrows to gather flowers. Dodge the wasps and beat the 45-second clock."},
   {id:"drift", name:"Neon Drift", type:"Action", help:"Use ← and → or touch either half to switch lanes. Dodge the traffic.",tagline:"Dodge traffic and race into the neon sunset."}
 ];
-const features = ["drift","space","hoops"].map(id => games.find(g=>g.id===id));
+const features = ["drift","space-huggers","pool","emojiSurvivors"].map(id => games.find(g=>g.id===id));
 let featured = 0, category = "All", favoritesOnly = false;
 let prefs = {};
 try { prefs = JSON.parse(localStorage.getItem("afterbell-v1")) || {}; } catch {}
@@ -59,7 +60,14 @@ function favoriteButton(btn,g) {
 function art(g) {
   const tile = document.createElement("span");
   tile.className = "tile";
-  if (g.tile !== undefined) {
+  if (g.cover !== undefined) {
+    tile.classList.add("guest");
+    if (g.cover<48) {
+      tile.style.backgroundImage = "url(assets/arcade-"+(1+Math.floor(g.cover/12))+".webp)";
+      tile.style.setProperty("--x",g.cover%4*100/3+"%");
+      tile.style.setProperty("--y",Math.floor(g.cover%12/4)*50+"%");
+    } else tile.classList.add(g.id);
+  } else if (g.tile !== undefined) {
     tile.style.setProperty("--x",g.tile%3*50+"%");
     tile.style.setProperty("--y",Math.floor(g.tile/3)*50+"%");
   }
@@ -68,9 +76,13 @@ function art(g) {
 function banner(){
   const g = features[featured];
   $("banner").className = g.id;
-  $("banner").replaceChildren(...(g.tile===undefined?[]:[art(g)]));
+  $("banner").replaceChildren(...(g.id==="drift"?[]:[art(g)]));
   $("headline").textContent = g.name;
-  $("teaser").textContent = g.tagline;
+  $("teaser").textContent = g.tagline || ({
+    "space-huggers":"Blast through alien outposts in a destructible world.",
+    pool:"Line up a bank shot and clear the table.",
+    emojiSurvivors:"Build your arsenal and survive the horde."
+  })[g.id];
   $("play").onclick = () => play(g);
   favoriteButton($("favorite"),g);
   [...$("dots").children].forEach((btn,i)=>btn.setAttribute("aria-pressed",i===featured));
@@ -88,7 +100,7 @@ features.forEach((g,i)=>{
 $("prev").onclick = () => feature(featured-1);
 $("next").onclick = () => feature(featured+1);
 
-for (const label of ["All","Arcade","Action","Puzzle","Sports","2 Player"]) {
+for (const label of ["All","Action","Arcade","Racing","Sports","Puzzle","Strategy","2 Player","Originals"]) {
   const btn = document.createElement("button");
   btn.textContent = label;
   btn.onclick = () => { category=label; render(); };
@@ -102,8 +114,9 @@ function render(){
   $("browse").setAttribute("aria-pressed", !favoritesOnly);
   for(const btn of $("filters").children) btn.setAttribute("aria-pressed", btn.textContent===category);
   const visible = games.filter(g=>(!favoritesOnly || favorites.has(g.id)) &&
-    (category==="All" || g.type===category || category==="2 Player" && g.duo) &&
-    (g.name+" "+g.type).toLowerCase().includes(query));
+    (category==="All" || g.type===category || category==="2 Player" && g.duo || category==="Originals" && !g.src) &&
+    (g.name+" "+g.type+" "+(g.author||"")).toLowerCase().includes(query));
+  $("heading").dataset.count = visible.length;
   $("empty").hidden = !!visible.length;
   $("empty").querySelector("h3").textContent = favoritesOnly && !favorites.size?
     "Tap the heart on a game to save it here.":"No games match your search or filters.";

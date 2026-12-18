@@ -95,7 +95,39 @@ function restart(){
   level=factories[current.id](duo);
   run();
 }
+// Each guest game owns its document, input, timers and audio. Replacing
+// the frame on restart or close also tears down its entire game loop.
+const cabinet = $("cabinet");
+function loadGuest(g){
+  const frame = document.createElement("iframe");
+  frame.title = g.name;
+  frame.allow = "gamepad; fullscreen";
+  frame.onload = () => {
+    if (!frame.isConnected) return;
+    frame.contentWindow.focus();
+    frame.contentWindow.addEventListener("keydown", e=>{
+      if (e.key==="Escape" && e.shiftKey) cabinet.close();
+    });
+  };
+  frame.src = g.src;
+  $("stage").replaceChildren(frame);
+}
+function playGuest(g) {
+  $("guest-title").textContent = g.name;
+  $("guide").textContent = g.help;
+  $("credit").textContent = "By "+g.author;
+  $("expand-game").hidden = !document.fullscreenEnabled;
+  $("reload-game").onclick = () => loadGuest(g);
+  cabinet.showModal();
+  loadGuest(g);
+}
+$("close-game").onclick = () => cabinet.close();
+cabinet.onclose = () => {
+  $("stage").replaceChildren();
+  if (document.fullscreenElement) document.exitFullscreen();
+};
 function play(g){
+  if(g.src) return playGuest(g);
   current=g;duo=false;
   $("title").textContent=g.name;
   $("instructions").textContent=g.help;
@@ -117,11 +149,11 @@ $("sound").onclick=()=>{
 $("mode").onclick=()=>{duo=!duo;restart();};
 $("overlay").querySelector("button").onclick=$("pause").onclick=pause;
 $("again").onclick=restart;
-$("expand").onclick=async()=>{
+$("expand-game").onclick=$("expand").onclick=async e=>{
   try{
     if(document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
-  } catch { $("expand").hidden=true; }
+  } catch { e.currentTarget?.setAttribute("hidden",""); }
 };
 $("close").onclick=()=>dialog.close();
 dialog.onclose=()=>{

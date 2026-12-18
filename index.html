@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0e0f14">
-  <meta name="description" content="Play ten original, free arcade games. Save favorites and beat your best scores on this device.">
+  <meta name="description" content="Play 60 free arcade games. Save favorites and beat your best scores on this device.">
   <title>Afterbell Arcade</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
@@ -45,7 +45,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Afterbell Arcade</span><span id="storage"></span></footer>
+  <footer class="wrap"><a href="credits.html">Game credits</a><span id="storage"></span></footer>
   <dialog id="player" aria-labelledby="title">
     <div class="hud">
       <strong id="title"></strong><span id="score"></span><span id="best"></span>
@@ -60,6 +60,17 @@
     </div>
     <div class="help"><span id="instructions"></span><button id="mode" class="soft" hidden></button></div>
   </dialog>
+  <dialog id="cabinet" aria-labelledby="guest-title">
+    <div class="hud">
+      <strong id="guest-title"></strong>
+      <button id="reload-game" aria-label="Restart game" title="Restart game"><i data-icon="restart"></i></button>
+      <button id="expand-game" aria-label="Fullscreen" title="Fullscreen"><i data-icon="expand"></i></button>
+      <button id="close-game" aria-label="Close game" title="Close game"><i data-icon="close"></i></button>
+    </div>
+    <div id="stage"></div>
+    <div class="help"><span id="guide"></span><a href="credits.html" target="_blank" rel="noopener" id="credit"></a></div>
+  </dialog>
+  <script src="guest-games.js"></script>
   <script src="library.js"></script>
   <script src="player.js"></script>
   <script src="games/drift.js"></script>

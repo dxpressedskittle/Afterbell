@@ -134,3 +134,35 @@ canvas{display:block;width:100%;touch-action:none;outline:none}
   :fullscreen dialog .screen{width:min(100%,(100dvh - 82px)*1.666)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Imported game sheets use four columns. Trim the shared pixel seams. */
+.tile.guest{background-size:405% 305%}
+.tile.go{background:radial-gradient(circle at 46% 44%,#fff 0 7%,#ccc 8%,transparent 9%),radial-gradient(circle at 62% 60%,#111 0 7%,#332017 8%,transparent 9%),radial-gradient(circle at 30% 60%,#111 0 7%,#332017 8%,transparent 9%),repeating-linear-gradient(90deg,transparent 0 15%,#7c422b 15% 16%),repeating-linear-gradient(transparent 0 25%,#7c422b 25% 26%),#e2a85e}
+.tile.klondike{display:grid;place-items:center;background:radial-gradient(ellipse at 45% 25%,#129974,#02293d)}
+.tile.klondike:before{content:"A ♥";font:bold 36px Georgia,serif;background:white;color:#dd2546;border-radius:7px;padding:12% 5%;transform:rotate(14deg);box-shadow:-12px 3px #e0ded7,-23px 8px #fff}
+#heading:after{content:attr(data-count);display:inline-block;vertical-align:middle;margin-left:12px;letter-spacing:0;font-size:14px;color:#bfbfce;background:#262733;border-radius:9px;padding:3px 8px}
+#filters{flex-wrap:wrap}
+footer a,.help a{color:inherit;text-underline-offset:4px}
+footer a:hover,.help a:hover{color:var(--lime)}
+#cabinet{width:min(97vw,1380px);height:min(96dvh,920px);overflow:hidden}
+#cabinet[open]{display:flex;flex-direction:column}
+#cabinet .hud strong{flex:1;text-align:left}
+#stage{flex:1;min-height:0;background:#070911}
+#stage iframe{width:100%;height:100%;border:0;display:block}
+#credit{flex:none;color:var(--muted)}
+:fullscreen #cabinet{width:100vw;height:100dvh;max-height:none}
+:fullscreen #cabinet .help{display:none}
+@media(max-width:1210px){.toolbar{flex-direction:column;align-items:flex-start}#filters button{padding:0 14px}}
+@media(max-width:760px){
+  #filters button{padding:0 12px;font-size:13px}
+  #cabinet .help{flex-wrap:wrap}
+  #banner:not(.drift) .tile{background-size:405% 305%}
+}
+@media(max-width:580px){
+  #banner:not(.drift) .tile{height:72%}
+  #cabinet{width:100vw;height:100dvh;max-height:none;border-radius:0}
+  #guest-title{font-size:18px}
+  #filters{gap:7px}
+  .intro h1{font-size:clamp(30px,8vw,46px)}
+}
+@media(orientation:landscape) and (max-height:560px){#cabinet .help{display:none}#cabinet{height:100dvh;width:100vw;border-radius:0}}

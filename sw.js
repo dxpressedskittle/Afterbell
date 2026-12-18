@@ -1,14 +1,13 @@
 // Increment this version whenever a shipped asset changes.
-const cacheName = "afterbell-v1";
-const files = [
-  "./", "index.html", "style.css", "library.js", "player.js",
-  "games/drift.js", "games/arcade.js", "games/puzzles.js", "games/sports.js",
-  "assets/mark.svg", "assets/outfit.woff2", "assets/racing.woff2",
-  "assets/covers.webp", "assets/drift.webp"
-];
+const cacheName = "afterbell-v2";
+importScripts("offline-files.js");
 const urls = new Set(files.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener("install",event=>{
-  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)));
+  event.waitUntil((async()=>{
+    const cache = await caches.open(cacheName);
+    for(let i=0;i<files.length;i+=6) await cache.addAll(files.slice(i,i+6));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate",event=>{
   event.waitUntil((async()=>{

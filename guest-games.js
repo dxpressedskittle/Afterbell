@@ -1,0 +1,62 @@
+"use strict";
+// The order also locates each illustration within a 4 × 3 cover sheet.
+const guestGames = [
+  ["space-huggers","Space Huggers","Action","WASD to move and jump. Z shoots, X rolls, C throws a grenade. Clear each outpost."],
+  ["pool","Pool","Sports","Aim at the cue ball. Pull back to adjust power and shoot to clear the table."],
+  ["emojiSurvivors","Emoji Survivors","Action","Move with arrows or WASD. Gather gems to level up and choose your next weapon."],
+  ["hue-jumper","Hue Jumper","Racing","Steer with the mouse, click to brake and double-click to jump. Reach checkpoints for more time."],
+  ["tankCombat","Tank Combat","Action","Move with WASD, aim with the mouse and click to fire. Bank shots off walls."],
+  ["miniGolf","Mini Golf","Sports","Drag from the ball to line up a putt and release to shoot."],
+  ["radius-raid","Radius Raid","Action","WASD to move. Aim and fire with the mouse. P pauses, M mutes."],
+  ["blastman","Blastman","Action","Blow up soft walls, find the hidden exit and stay out of the blast."],
+  ["bobblePop","Bobble Pop","Puzzle","Point and shoot to pop clusters of matching bubbles."],
+  ["missileDefense","Missile Defense","Action","Fire ahead of the missiles to protect the cities below."],
+  ["checkers","Checkers","Strategy","Jump rival pieces and reach the far side to earn a king.",true],
+  ["orbitswarm","OrbitSwarm","Strategy","Drag between planets to send your fleet. Capture every enemy planet."],
+
+  ["speedway","Speedway","Racing","Overtake the field and reach each checkpoint before time runs out."],
+  ["pegball","Pegball","Arcade","Aim your shot, bounce between pegs and clear the board."],
+  ["geometryJump","Geometry Jump","Arcade","Time your jumps to clear spikes and keep the run alive."],
+  ["roboRescue","Robo Rescue","Action","Save the survivors while fighting off waves of robots."],
+  ["2048","2048","Puzzle","Slide the board to merge matching numbers. Leave room for the next tile."],
+  ["chess","Chess","Strategy","Choose a side, develop your pieces and checkmate the opposing king.",true],
+  ["skiing","Skiing","Sports","Carve between the gates on the way down the mountain."],
+  ["jetdash","Jetdash","Arcade","Boost and release to weave through the obstacles."],
+  ["homerDerby","Home Run Derby","Sports","Time your swing to send the ball over the fence."],
+  ["matchThree","Match Three","Puzzle","Swap adjacent gems to make lines of three and chain cascades."],
+  ["froggit","Froggit","Arcade","Cross the traffic and ride floating platforms to the far bank."],
+  ["moonLander","Moon Lander","Arcade","Control your thrust, conserve fuel and land softly."],
+
+  ["pinball","Pinball","Arcade","Launch the ball and flip it back into the bumpers."],
+  ["microRacer","Micro Racer","Racing","Race tiny cars and find the fastest line around each turn."],
+  ["sudoku","Sudoku","Puzzle","Use each digit once per row, column and box."],
+  ["riverStrike","River Strike","Action","Follow the river, take out targets and collect fuel."],
+  ["sokoban","Sokoban","Puzzle","Push the crates onto their targets without trapping them in corners."],
+  ["minesweeper","Minesweeper","Puzzle","Read the numbers to find safe tiles and flag mines."],
+  ["dominoes","Dominoes","Strategy","Match the exposed ends and empty your hand."],
+  ["powerwing","Powerwing","Action","Fly through enemy formations and upgrade your firepower."],
+  ["wordly","Wordly","Puzzle","Guess the hidden word using the clues from each attempt."],
+  ["freecell","FreeCell","Strategy","Use the four spare cells to free up cards and build each suit."],
+  ["reversi","Reversi","Strategy","Trap your opponent’s discs between yours to flip them. Secure the corners.",true],
+  ["astroblast","Astroblast","Action","Thrust, turn and shoot to clear rocks from your orbit."],
+
+  ["moonbuggy","Moon Buggy","Arcade","Hop over craters and blast obstacles on the lunar surface."],
+  ["connect4","Drop Four","Strategy","Drop a disc on your turn. Connect four in a line to win.",true],
+  ["boomer","Boomer","Arcade","Catch the falling bombs before they hit the ground."],
+  ["spyDriver","Spy Driver","Racing","Steer through traffic and take down hostile cars."],
+  ["pillars","Pillars","Puzzle","Rotate falling gems and line up matching colors."],
+  ["plinko","Plinker","Arcade","Drop chips through the pins and aim for high-value slots."],
+  ["centibug","Centibug","Action","Shoot through the mushrooms and stop the centipede."],
+  ["zoomi","Zoomi","Puzzle","Shoot marbles into the moving chain to clear matching groups."],
+  ["jouster","Jouster","Arcade","Flap to gain altitude and strike your opponents from above."],
+  ["mrDrill","Drillman","Puzzle","Dig for air and keep clear of falling blocks."],
+  ["protector","Protector","Action","Fight off invaders and rescue stranded people."],
+  ["gemFighter","Gem Fighter","Puzzle","Stack matching colors to set up chain reactions."],
+  ["go","Go","Strategy","Surround stones and secure territory on a small board.",true],
+  ["klondike","Klondike","Strategy","Build descending stacks in alternating colors and move each suit home."]
+].map(([id,name,type,help,duo],cover)=>{
+  const standalone=["space-huggers","hue-jumper","radius-raid"].includes(id);
+  return {id,name,type,help,duo,cover,
+    src:standalone ? "play/"+id+"/index.html" : "play/little/games/"+id+".html",
+    author:id==="radius-raid"?"Jack Rugile":"Frank Force"};
+});
